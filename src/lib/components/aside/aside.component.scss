@@ -1,0 +1,48 @@
+:host {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+}
+
+.alg-aside__inner {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+}
+
+.alg-aside__header {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .75rem 1rem;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.alg-aside__close {
+  display: inline-grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 0;
+  border-radius: .25rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 1.5rem;
+}
+
+.alg-aside__title {
+  margin: 0;
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.alg-aside__entry {
+  width: 100%;
+  min-height: 0;
+  flex: 1 1 auto;
+}

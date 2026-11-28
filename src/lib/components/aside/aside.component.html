@@ -1,0 +1,22 @@
+<div class="alg-aside__inner">
+  @if (title || entries.length) {
+    <header class="alg-aside__header">
+      <button type="button" class="alg-aside__close" (click)="asideClose()" aria-label="Fechar painel">
+        <span aria-hidden="true">×</span>
+      </button>
+      <h2 class="alg-aside__title">{{ title }}</h2>
+    </header>
+  }
+
+  <ng-content />
+
+  @for (entry of entries; track entry.id) {
+    <div
+      class="alg-aside__entry"
+      [class.alg-aside__entry--active]="entry.id === activeId"
+      [hidden]="entry.id !== activeId"
+    >
+      <ng-container [cdkPortalOutlet]="entry.portal" (attached)="attached($event, entry.id)" />
+    </div>
+  }
+</div>

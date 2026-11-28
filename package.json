@@ -1,6 +1,6 @@
 {
   "name": "@algures/components",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Biblioteca de componentes reutilizáveis Algures para Angular",
   "sideEffects": false,
   "main": "./dist/algures-components/fesm2022/algures-components.mjs",

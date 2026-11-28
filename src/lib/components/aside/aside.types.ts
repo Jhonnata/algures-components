@@ -1,0 +1,15 @@
+export enum EAsideCustomSize {
+  w20 = 'aside-comp-20',
+  w30 = 'aside-comp-30',
+  w40 = 'aside-comp-40',
+  w50 = 'aside-comp-50',
+  w55 = 'aside-comp-55',
+  w60 = 'aside-comp-60',
+  w65 = 'aside-comp-65',
+  w70 = 'aside-comp-70',
+  w75 = 'aside-comp-75',
+  w80 = 'aside-comp-80',
+  w85 = 'aside-comp-85',
+  w90 = 'aside-comp-90',
+  w95 = 'aside-comp-95',
+}
