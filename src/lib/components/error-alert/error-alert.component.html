@@ -1,0 +1,32 @@
+@let errorView = view();
+@if (errorView) {
+  <div class="alert alert-danger d-flex align-items-start gap-2 mb-3" role="alert">
+    <i class="pli-danger fs-5 mt-1"></i>
+    <div class="flex-grow-1">
+      @if (errorView.title) {
+        <div class="fw-semibold">{{ errorView.title }}</div>
+      }
+      <div>{{ errorView.message }}</div>
+
+      @if (errorView.sections.length > 0) {
+        <div class="mt-2 d-flex flex-column gap-2">
+          @for (section of errorView.sections; track section.type) {
+            <div>
+              <div class="text-uppercase small text-muted mb-1">{{ section.type }}</div>
+              <ul class="mb-0 ps-3">
+                @for (item of section.items; track $index) {
+                  <li>
+                    @if (item.field) {
+                      <span class="fw-semibold me-1">{{ item.field }}:</span>
+                    }
+                    {{ item.message }}
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+}

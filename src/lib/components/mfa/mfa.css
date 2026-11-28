@@ -1,0 +1,196 @@
+:host {
+  display: contents;
+}
+
+.mfa-modal {
+  width: min(30rem, calc(100vw - 2rem));
+  background: linear-gradient(180deg, #ffffff 0%, #fbfbfd 100%);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 1.25rem;
+  box-shadow: 0 1.5rem 4rem rgba(15, 23, 42, 0.16);
+  padding: 1.75rem;
+  text-align: center;
+}
+
+.mfa-modal__icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0 auto 1rem;
+  display: grid;
+  place-items: center;
+  border-radius: 1rem;
+  background: linear-gradient(180deg, #f5e9ff 0%, #ede9fe 100%);
+  color: #7c3aed;
+  font-size: 1.35rem;
+}
+
+.mfa-modal__eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f97316;
+}
+
+.mfa-modal__title {
+  margin: 0;
+  color: #0f172a;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.mfa-modal__message {
+  margin: 0.85rem 0 1.25rem;
+  color: #334155;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.mfa-modal__channels {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.mfa-modal__channel-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid #d7dce5;
+  border-radius: 0.9rem;
+  background: #fff;
+  color: #334155;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.mfa-modal__channel-option input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mfa-modal__channel-option--active {
+  border-color: #4f7cff;
+  background: #f8fbff;
+  box-shadow: 0 0 0 3px rgba(79, 124, 255, 0.08);
+}
+
+.mfa-modal__channel-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.mfa-modal__channel-copy strong {
+  font-size: 0.95rem;
+  color: #0f172a;
+}
+
+.mfa-modal__channel-copy small {
+  margin-top: 0.2rem;
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+.mfa-modal__channel-dot {
+  width: 1rem;
+  height: 1rem;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 999px;
+  background: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.mfa-modal__channel-option--active .mfa-modal__channel-dot {
+  border-color: #4f7cff;
+  background: #4f7cff;
+  box-shadow: inset 0 0 0 3px #fff;
+}
+
+.mfa-modal__actions,
+.mfa-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.mfa-modal__send-button,
+.mfa-modal__verify-button {
+  min-width: 11rem;
+  border-radius: 0.9rem;
+}
+
+.mfa-modal__label {
+  display: block;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #334155;
+  text-align: left;
+}
+
+.mfa-modal__otp {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.mfa-modal__otp-slot {
+  height: 3.5rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid #d7dce5;
+  border-radius: 1rem;
+  background: #fff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.mfa-modal__otp-slot--filled {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.08);
+}
+
+.mfa-modal__input {
+  min-height: 3rem;
+  margin-top: 0.75rem;
+  text-align: center;
+  letter-spacing: 0.35em;
+  font-weight: 600;
+}
+
+.mfa-modal__helper {
+  margin-top: 1rem;
+  color: #64748b;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 575px) {
+  .mfa-modal {
+    padding: 1.25rem;
+  }
+
+  .mfa-modal__otp {
+    gap: 0.45rem;
+  }
+
+  .mfa-modal__otp-slot {
+    height: 3rem;
+    font-size: 1.25rem;
+  }
+
+  .mfa-modal__actions,
+  .mfa-modal__footer {
+    display: grid;
+  }
+}

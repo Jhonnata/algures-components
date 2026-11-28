@@ -1,0 +1,18 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "outDir": "../out-tsc/lib",
+    "declaration": true,
+    "declarationMap": true,
+    "inlineSources": true,
+    "types": []
+  },
+  "include": ["public-api.ts", "lib/**/*.ts"],
+  "exclude": [
+    "**/*.spec.ts",
+    "lib/components/aside-tabs/aside-tabs.component.ts",
+    "lib/components/mfa/**/*.ts",
+    "lib/components/recaptcha/**/*.ts",
+    "lib/components/theme-switcher/**/*.ts"
+  ]
+}

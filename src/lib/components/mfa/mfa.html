@@ -1,0 +1,96 @@
+<ng-template #mfaModalTemplate>
+  <section class="mfa-modal" aria-modal="true" role="dialog" aria-labelledby="mfa-title">
+    <div class="mfa-modal__icon">
+      <i class="bi bi-shield-lock"></i>
+    </div>
+    <p class="mfa-modal__eyebrow">Validação de seguranca</p>
+    <h2 id="mfa-title" class="mfa-modal__title">Verifique sua identidade</h2>
+    <p class="mfa-modal__message">
+      Encontramos um cadastro para este CPF. Escolha como deseja receber o código e conclua a validação para continuar.
+    </p>
+
+    <div class="mfa-modal__channels">
+      @for (channel of store.availableChannels(); track channel.type) {
+        <label class="mfa-modal__channel-option" [class.mfa-modal__channel-option--active]="store.selectedChannel() === channel.type">
+          <input
+            type="radio"
+            name="mfa-channel"
+            [value]="channel.type"
+            [checked]="store.selectedChannel() === channel.type"
+            (change)="onChannelChange($event)">
+          <span class="mfa-modal__channel-copy">
+            <strong>{{ channel.label }}</strong>
+            <small>{{ channel.value }}</small>
+          </span>
+          <span class="mfa-modal__channel-dot"></span>
+        </label>
+      }
+    </div>
+
+    <div class="mfa-modal__actions">
+      <button
+        type="button"
+        class="btn btn-outline-secondary mfa-modal__send-button"
+        [disabled]="store.sendingCode()"
+        (click)="sendCode()">
+        @if (store.codeSent()) {
+          Reenviar codigo
+        } @else {
+          Enviar codigo
+        }
+      </button>
+    </div>
+
+    @if (store.codeSent()) {
+      <label class="mfa-modal__label" for="mfa-code">Código recebido</label>
+      <div class="mfa-modal__otp">
+        @for (digit of store.codeDigits(); track $index) {
+          <div class="mfa-modal__otp-slot" [class.mfa-modal__otp-slot--filled]="!!digit">
+            {{ digit }}
+          </div>
+        }
+      </div>
+      <input
+        id="mfa-code"
+        type="text"
+        placeholder="DIGITE O CODIGO"
+        class="form-control mfa-modal__input"
+        inputmode="numeric"
+        maxlength="6"
+        autocomplete="one-time-code"
+        [value]="store.code()"
+        [disabled]="store.verifyingCode()"
+        (input)="onCodeInput($event)">
+    }
+
+    @if (store.info()) {
+      <div class="alert alert-info mt-3 mb-0">
+        {{ store.info() }}
+      </div>
+    }
+
+    @if (store.error()) {
+      <div class="alert alert-danger mt-3 mb-0">
+        {{ store.error() }}
+      </div>
+    }
+
+    <div class="mfa-modal__helper">
+      @if (!store.codeSent()) {
+        Escolha o canal principal de recuperação para receber o código de validação.
+      } @else {
+        Digite o código enviado por {{ store.selectedChannel() === 'sms' ? 'SMS' : 'email' }} para continuar.
+      }
+    </div>
+
+    <div class="mfa-modal__footer">
+      <button
+        type="button"
+        class="btn btn-success mfa-modal__verify-button"
+        [disabled]="!store.canVerify()"
+        (click)="verifyCode()">
+        Confirmar codigo
+      </button>
+    </div>
+  </section>
+</ng-template>

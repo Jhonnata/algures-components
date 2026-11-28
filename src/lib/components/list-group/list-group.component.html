@@ -1,0 +1,21 @@
+<ul [class]="classList()">
+  @for (group of items(); track group.item) {
+    <li class="list-group-item"
+        [class]="group.classList"
+        [routerLink]="group.routeLink??null" [class.cursor-pointer]="pointer()" >
+      <ng-container [ngTemplateOutlet]="templates[group.item] || noTemplate"
+                    [ngTemplateOutletContext]="{$implicit:group}">
+      </ng-container>
+      <ng-template #noTemplate>
+        @if (group.icon) {
+          <i class="{{ group.icon.icon }}  {{ group.icon.fs ??'' }} {{group.icon.iconClass??''}}"></i>
+        }
+
+        {{ group.text }}
+        @if (group.badge) {
+          <span class="badge {{group.badge.color ? 'bg-'+group.badge.color:''}} {{group.badge.classList??''}}">{{ group.badge.text }}</span>
+        }
+      </ng-template>
+    </li>
+  }
+</ul>

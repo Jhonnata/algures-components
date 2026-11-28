@@ -1,0 +1,18 @@
+@if (loading()) {
+  @if (hasBTNIcon()) {
+    <span [class]="loadingClass()" role="status" aria-hidden="true"></span>
+  } @else {
+    <span [class]="loadingClass()" class="me-3" role="status" aria-hidden="true"></span>
+    <span>{{ loadingMessage() }}</span>
+  }
+} @else {
+  @if (icon()) {
+    <i class="{{fsIcon()?'fs-'+fsIcon():''}} {{icon()}}" [class.me-2]="!hasBTNIcon()"></i>
+  }
+  @if (!hasBTNIcon()) {
+    @if (separated()) {
+      <span class="vr"></span>
+    }
+    <ng-content></ng-content>
+  }
+}

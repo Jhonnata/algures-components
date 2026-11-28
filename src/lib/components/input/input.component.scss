@@ -1,0 +1,674 @@
+/* ======================
+   Base: substitui o Bootstrap 5.3 + o tema do smart-marketing.
+   Vem antes das regras do componente, que têm prioridade nos empates.
+   Medidas em px (o painel usa 1rem = 14px).
+   ====================== */
+
+$fc-invalid-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23dc3545'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23dc3545' stroke='none'/%3e%3c/svg%3e");
+$fc-valid-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%23198754' d='M2.3 6.73.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1'/%3e%3c/svg%3e");
+
+/* fc-base:start */
+  :host {
+    font-family: var(--fc-font-family, 'Inter', sans-serif);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #1A202C;
+    text-align: start;
+    letter-spacing: normal;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  label {
+    display: inline-block;
+    font-weight: inherit;
+  }
+
+  input, textarea {
+    margin: 0;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  small {
+    font-size: .875em;
+  }
+
+  input::-webkit-datetime-edit-fields-wrapper,
+  input::-webkit-datetime-edit-text,
+  input::-webkit-datetime-edit-minute,
+  input::-webkit-datetime-edit-hour-field,
+  input::-webkit-datetime-edit-day-field,
+  input::-webkit-datetime-edit-month-field,
+  input::-webkit-datetime-edit-year-field {
+    padding: 0;
+  }
+
+  input::-webkit-inner-spin-button {
+    height: auto;
+  }
+
+  .algures-input-wrapper {
+    margin-bottom: 14px;
+  }
+
+  .fc-form-label {
+    display: inline-block;
+    margin-bottom: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748B;
+  }
+
+  .fc-form-text {
+    margin-top: 4px;
+    font-size: 11px;
+    color: #94A3B8;
+  }
+
+  .fc-form-control {
+    display: block;
+    width: 100%;
+    padding: 5.25px 10.5px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #212529;
+    appearance: none;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid #dee2e6;
+    border-radius: 5.25px;
+    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+
+    &::-webkit-date-and-time-value {
+      min-width: 85px;
+      height: 1.5em;
+      margin: 0;
+    }
+
+    &::-webkit-datetime-edit {
+      display: block;
+      padding: 0;
+    }
+
+    &::placeholder {
+      color: rgba(33, 37, 41, .75);
+      opacity: 1;
+    }
+
+    &:focus {
+      color: #212529;
+      background-color: #fff;
+      border-color: #86b7fe;
+      outline: 0;
+      box-shadow: 0 0 0 3.5px rgba(13, 110, 253, .25);
+    }
+
+    &:disabled {
+      background-color: #e9ecef;
+      opacity: 1;
+    }
+  }
+
+  .fc-form-control-sm {
+    min-height: calc(1.5em + 7px + 2px);
+    padding: 3.5px 7px;
+    font-size: 12.25px;
+    border-radius: 3.5px;
+  }
+
+  .fc-form-control-lg {
+    min-height: calc(1.5em + 14px + 2px);
+    padding: 7px 14px;
+    font-size: 17.5px;
+    border-radius: 7px;
+  }
+
+  textarea.fc-form-control {
+    min-height: calc(1.5em + 10.5px + 2px);
+  }
+
+  textarea.fc-form-control-sm {
+    min-height: calc(1.5em + 7px + 2px);
+  }
+
+  textarea.fc-form-control-lg {
+    min-height: calc(1.5em + 14px + 2px);
+  }
+
+  .fc-form-control.is-valid {
+    border-color: #198754;
+    padding-right: calc(1.5em + 10.5px);
+    background-image: $fc-valid-icon;
+    background-repeat: no-repeat;
+    background-position: right calc(.375em + 2.625px) center;
+    background-size: calc(.75em + 5.25px) calc(.75em + 5.25px);
+
+    &:focus {
+      border-color: #198754;
+      box-shadow: 0 0 0 3.5px rgba(25, 135, 84, .25);
+    }
+  }
+
+  .fc-form-control.is-invalid {
+    border-color: #dc3545;
+    padding-right: calc(1.5em + 10.5px);
+    background-image: $fc-invalid-icon;
+    background-repeat: no-repeat;
+    background-position: right calc(.375em + 2.625px) center;
+    background-size: calc(.75em + 5.25px) calc(.75em + 5.25px);
+
+    &:focus {
+      border-color: #dc3545;
+      box-shadow: 0 0 0 3.5px rgba(220, 53, 69, .25);
+    }
+  }
+
+  textarea.fc-form-control.is-valid,
+  textarea.fc-form-control.is-invalid {
+    padding-right: calc(1.5em + 10.5px);
+    background-position: top calc(.375em + 2.625px) right calc(.375em + 2.625px);
+  }
+
+  /* Com o encapsulamento do Angular, ".fc-form-floating > .fc-form-control" ganharia do
+     estado de validação; no Bootstrap o estado de validação vence (vem depois). */
+  .fc-form-floating > .fc-form-control.is-valid,
+  .fc-form-floating > .fc-form-control.is-invalid {
+    padding-right: calc(1.5em + 10.5px);
+  }
+
+  .fc-valid-feedback,
+  .fc-invalid-feedback {
+    display: block;
+    width: 100%;
+    margin-top: 3.5px;
+    font-size: 11px;
+  }
+
+  .fc-valid-feedback {
+    color: #059669;
+  }
+
+  .fc-invalid-feedback {
+    color: #DC2626;
+  }
+
+  /* Floating label (Bootstrap) */
+  .fc-form-floating {
+    position: relative;
+
+    > .fc-form-control {
+      height: 51px;
+      min-height: 51px;
+      line-height: 1.25;
+      padding: 14px 10.5px;
+
+      &::placeholder {
+        color: transparent;
+      }
+
+      &:focus,
+      &:not(:placeholder-shown),
+      &:-webkit-autofill {
+        padding-top: 22.75px;
+        padding-bottom: 8.75px;
+      }
+    }
+
+    > label {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 2;
+      max-width: 100%;
+      height: 100%;
+      padding: 14px 10.5px;
+      overflow: hidden;
+      color: rgba(33, 37, 41, .65);
+      text-align: start;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      pointer-events: none;
+      border: 1px solid transparent;
+      transform-origin: 0 0;
+      transition: opacity .1s ease-in-out, transform .1s ease-in-out;
+    }
+
+    > textarea:focus ~ label::after,
+    > textarea:not(:placeholder-shown) ~ label::after {
+      position: absolute;
+      inset: 14px 5.25px;
+      z-index: -1;
+      height: 1.5em;
+      content: "";
+      background-color: #fff;
+      border-radius: 5.25px;
+    }
+
+    > :disabled ~ label::after {
+      background-color: #e9ecef;
+    }
+  }
+
+  /* No modo "floating" (algures-floating-label) quem posiciona o label é o componente. */
+  .fc-form-floating:not(.algures-floating-label) {
+    > .fc-form-control:focus ~ label,
+    > .fc-form-control:not(:placeholder-shown) ~ label,
+    > .fc-form-control:-webkit-autofill ~ label {
+      transform: scale(.85) translateY(-7px) translateX(2.1px);
+    }
+  }
+
+  /* Input group */
+  .fc-input-group {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    width: 100%;
+
+    > .fc-form-control,
+    > .fc-form-floating {
+      position: relative;
+      flex: 1 1 auto;
+      width: 1%;
+      min-width: 0;
+    }
+
+    > .fc-form-control:focus,
+    > .fc-form-floating:focus-within {
+      z-index: 5;
+    }
+
+    > .fc-form-control:not(:focus).is-valid,
+    > .fc-form-floating:not(:focus-within).is-valid {
+      z-index: 3;
+    }
+
+    > .fc-form-control:not(:focus).is-invalid,
+    > .fc-form-floating:not(:focus-within).is-invalid {
+      z-index: 4;
+    }
+
+    &:not(.has-validation) > :not(:last-child):not(.fc-form-floating),
+    &:not(.has-validation) > .fc-form-floating:not(:last-child) > .fc-form-control,
+    &.has-validation > :nth-last-child(n+3):not(.fc-form-floating),
+    &.has-validation > .fc-form-floating:nth-last-child(n+3) > .fc-form-control {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    > :not(:first-child):not(.fc-valid-feedback):not(.fc-invalid-feedback) {
+      margin-left: -1px;
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+
+    > .fc-form-floating:not(:first-child) > .fc-form-control {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+  }
+
+  .fc-input-group-text {
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #64748B;
+    text-align: center;
+    white-space: nowrap;
+    background-color: #F8FAFC;
+    border: 1.5px solid #E5E9F0;
+    border-radius: 5.25px;
+  }
+
+  .fc-input-group-lg > .fc-form-control,
+  .fc-input-group-lg > .fc-input-group-text {
+    padding: 7px 14px;
+    font-size: 17.5px;
+    border-radius: 7px;
+  }
+
+  .fc-input-group-sm > .fc-form-control,
+  .fc-input-group-sm > .fc-input-group-text {
+    padding: 3.5px 7px;
+    font-size: 12.25px;
+    border-radius: 3.5px;
+  }
+
+  /* Spinner */
+  .fc-spinner-border {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    vertical-align: -.125em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: fc-spin .75s linear infinite;
+  }
+
+  .fc-spinner-border-sm {
+    width: 12.25px;
+    height: 12.25px;
+    border-width: 2px;
+  }
+/* fc-base:end */
+
+@keyframes fc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* No Bootstrap esta regra vencia as do componente (maior especificidade). */
+.fc-form-floating > :disabled ~ label {
+  color: #6c757d;
+}
+
+
+/* ======================
+   Variables
+   ====================== */
+
+$input-font-size: 12.6px;
+$label-color: #6c757d;
+$focus-color: rgb(0, 134, 192);
+$input-text-color: #212529;
+
+
+/* ======================
+   Base wrapper
+   ====================== */
+
+.algures-input-wrapper {
+  display: block;
+  position: relative;
+
+  input {
+    font-size: $input-font-size !important;
+  }
+
+  &.has-icon-right .fc-form-control {
+    padding-right: 30.8px;
+  }
+
+  &.has-icon-left .fc-form-control {
+    padding-left: 30.8px;
+  }
+}
+
+
+/* ======================
+   Floating placeholder
+   ====================== */
+
+.algures-floating-placeholder {
+  > .fc-form-control:placeholder-shown {
+    padding-top: 22.75px;
+    padding-bottom: 8.75px;
+  }
+}
+
+.fc-form-control.is-invalid {
+  transition: none !important;
+  animation: fadeInvalid .15s ease-in-out;
+
+}
+
+
+@keyframes fadeInvalid {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ======================
+   Floating-label (Material Design customizado)
+   ====================== */
+
+.algures-floating-label {
+  position: relative;
+
+  > label {
+    position: absolute;
+    top: 20px;
+    left: 10px;
+    padding: 0 4px;
+    margin: 0;
+    pointer-events: none;
+    transform-origin: top left;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    color: $label-color;
+    z-index: 2;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.2;
+    background: transparent;
+  }
+
+  /* Label elevado quando input tem foco ou valor */
+
+  &:has(.fc-form-control:focus) > label,
+  &:has(.fc-form-control:not(:placeholder-shown)) > label {
+    top: -7px;
+    left: 15px;
+    padding: 0 4px;
+    background: #fff;
+    color: $label-color;
+    font-size: 11px;
+    transform: scale(1);
+    height: 20px;
+  }
+
+  &:has(.fc-form-control:focus) > label {
+    color: $focus-color;
+  }
+
+  .fc-form-control:focus {
+    border-color: rgba(6, 69, 112, 0.584);
+    box-shadow: rgba(0, 0, 0, 0) 0 0 0 0 inset,
+    rgba(0, 0, 0, 0.08) 0 0 6.45979px 0;
+  }
+}
+
+
+/* ======================
+   Fallback para navegadores sem :has()
+   ====================== */
+
+@supports not selector(:has(*)) {
+
+  .algures-floating-label {
+
+    .fc-form-control:focus ~ label,
+    .fc-form-control:not(:placeholder-shown) ~ label {
+      top: -7px;
+      left: 15px;
+      padding: 0 4px;
+      background: #fff;
+      color: $label-color;
+      font-size: 11px;
+      transform: scale(1);
+      height: 13px;
+    }
+
+    .fc-form-control:focus ~ label {
+      color: $focus-color;
+    }
+
+  }
+
+}
+
+
+/* ======================
+   Input group helpers
+   ====================== */
+
+.fc-input-group {
+
+  > .fc-form-floating {
+    flex: 1 1 auto;
+    width: 1%;
+  }
+
+  .fc-form-control {
+    border-radius: 8px !important;
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+  }
+
+}
+
+
+/* ======================
+   Floating-label padding fix
+   ====================== */
+
+.algures-floating-label {
+
+  > .fc-form-control:focus,
+  > .fc-form-control:not(:placeholder-shown) {
+    padding-top: 8.75px !important;
+    padding-bottom: 8.75px !important;
+  }
+
+}
+
+
+/* ======================
+   Floating (Bootstrap) com placeholder visível
+   ====================== */
+
+.fc-form-floating {
+
+  &.algures-floating-placeholder {
+
+    > label {
+      opacity: 0.80;
+      transform: scale(0.85) translateY(-7px) translateX(2.1px);
+    }
+
+    > .fc-form-control::placeholder,
+    > .algures-textarea::placeholder {
+      color: $label-color;
+      opacity: 1;
+    }
+
+  }
+
+}
+
+
+/* ======================
+   Textarea rows support
+   ====================== */
+
+.algures-textarea {
+  height: auto;
+  min-height: unset;
+}
+
+.fc-form-floating > .algures-textarea {
+  height: auto;
+  min-height: unset;
+}
+
+
+/* ======================
+   Ícones
+   ====================== */
+
+.algures-input-icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: $label-color;
+  pointer-events: none;
+  font-size: 12.6px;
+
+  &.right {
+    right: 40px;
+  }
+
+  &.left {
+    left: 12px;
+  }
+}
+
+
+/* ======================
+   Loader de validação async
+   ====================== */
+
+.algures-input-loading {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  z-index: 2;
+
+  .fc-spinner-border {
+    width: 14px;
+    height: 14px;
+    border-width: 2px;
+    color: $focus-color;
+  }
+}
+
+/* Reserva espaço à direita para o spinner não ficar sobre o texto. */
+.fc-form-control.algures-validating {
+  padding-right: 30.8px;
+}
+
+
+/* ======================
+   Form control default
+   ====================== */
+
+.fc-form-control {
+  color: #535559 !important;
+  font-weight: 450;
+
+  &::placeholder {
+    font-weight: normal;
+  }
+
+  &::-webkit-input-placeholder {
+    font-weight: normal;
+  }
+
+  &::-moz-placeholder {
+    font-weight: normal;
+  }
+}
+
+.fc-form-floating .algures-input-icon {
+  position: absolute;
+  top: 62% !important;
+  transform: translateY(-50%);
+  color: #6c757d;
+  pointer-events: none;
+  font-size: 12.6px;
+}

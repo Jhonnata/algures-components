@@ -1,0 +1,50 @@
+<!-- Basic card -->
+<div [class]="classList()">
+  <ng-content select="[card-top]"></ng-content>
+  @if (title() && !shouldToolbar()) {
+    <h5 class="card-header">{{ title() }}</h5>
+  }
+  @if (shouldToolbar()) {
+    <div class="card-header" [class.toolbar]="shouldToolbar()">
+      @if (hasToolbarStart() || title()) {
+        <div class="toolbar-start">
+          @if (title()) {
+            <h5 class="m-0">{{ title() }}</h5>
+          }
+          <ng-content select="[toolbar-start]"></ng-content>
+        </div>
+      }
+      @if (hasToolbarEnd()) {
+        <div class="toolbar-end">
+          <ng-content select="[toolbar-end]"></ng-content>
+          @if (fullpage()) {
+            <button type="button" class="btn btn-icon btn-secondary btn-xs" alg-toggler data-nf-target=".card"
+                    data-nf-toggler="fullpage" aria-pressed="false">
+              <i class="icon-active psi-minimize-3"></i>
+              <i class="icon-inactive psi-maximize-3"></i>
+            </button>
+          }
+          @if (fullscreen()) {
+            <button type="button" class="btn btn-icon btn-secondary btn-xs" alg-toggler data-nf-target=".card"
+                    data-nf-toggler="fullscreen" aria-pressed="false">
+              <i class="icon-active psi-minimize-3"></i>
+              <i class="icon-inactive psi-maximize-3"></i>
+            </button>
+          }
+          @if (dismiss()) {
+            <button type="button" class="btn btn-icon btn-secondary btn-xs" alg-toggler data-nf-target=".card"
+                    data-nf-toggler="dismiss" aria-pressed="false">
+              <i class="psi-cross"></i>
+            </button>
+          }
+        </div>
+      }
+    </div>
+  }
+  @if (shouldCardBody()) {
+    <div class="card-body">
+      <ng-content select="[card-body]"></ng-content>
+    </div>
+  }
+  <ng-content/>
+</div>

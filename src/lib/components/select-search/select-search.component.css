@@ -1,0 +1,9 @@
+.alg-select-search { display: grid; gap: .375rem; width: 100%; }
+.alg-select-search__label { font-weight: 500; }
+.alg-select-search__filter, .alg-select-search__control {
+  box-sizing: border-box; min-height: 2.5rem; width: 100%; padding: .5rem .75rem;
+  border: 1px solid #adb5bd; border-radius: .375rem; background: #fff; color: inherit;
+  font: inherit;
+}
+.alg-select-search__error { color: #b02a37; font-size: .875rem; }
+.alg-select-search__hint { color: #6c757d; font-size: .875rem; }

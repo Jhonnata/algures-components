@@ -1,0 +1,147 @@
+<div [class]="wrapperClass()" (focusin)="onFocusIn($event)" (focusout)="onFocusOut($event)">
+  @if (effectiveMode() === 'default') {
+    @if (hasLabel()) {
+      <label class="fc-form-label" [for]="inputId">{{ label() }}</label>
+    }
+  }
+
+  @if (hasInputGroup()) {
+    <div [class]="inputGroupClassComputed()">
+      @if (addonLeftIcon()) {
+        <span class="fc-input-group-text">
+          <i [class]="addonLeftIcon()"></i>
+        </span>
+      }
+      @if (prependText()) {
+        <span class="fc-input-group-text">{{ prependText() }}</span>
+      }
+      <ng-content select="[input-group-prepend]"></ng-content>
+
+      @if (effectiveMode() === 'default') {
+        <ng-container [ngTemplateOutlet]="controlTemplate"></ng-container>
+      } @else {
+        <div [class]="floatingWrapperClass()">
+          <ng-container [ngTemplateOutlet]="controlTemplate"></ng-container>
+          @if (hasLabel()) {
+            <label [for]="inputId">{{ label() }}</label>
+          }
+        </div>
+      }
+
+      <ng-content select="[input-group-append]"></ng-content>
+      @if (appendText()) {
+        <span class="fc-input-group-text">{{ appendText() }}</span>
+      }
+      @if (addonRightIcon()) {
+        <span class="fc-input-group-text">
+          <i [class]="addonRightIcon()"></i>
+        </span>
+      }
+    </div>
+  } @else {
+    @if (effectiveMode() === 'default') {
+      <ng-container [ngTemplateOutlet]="controlTemplate"></ng-container>
+    } @else {
+      <div [class]="floatingWrapperClass()">
+        <ng-container [ngTemplateOutlet]="controlTemplate"></ng-container>
+        @if (hasLabel()) {
+          <label [for]="inputId">{{ label() }}</label>
+        }
+      </div>
+    }
+  }
+
+  @if (showErrorFeedback()) {
+    <div class="fc-invalid-feedback">{{ errorMessage() || autoErrorMessage() || 'Campo inválido.' }}</div>
+  }
+  @if (isValid() && validMessage()) {
+    <div class="fc-valid-feedback">{{ validMessage() }}</div>
+  }
+  @if (helpText()) {
+    <div class="fc-form-text">{{ helpText() }}</div>
+  }
+  @if (required) {
+    <small class="fc-form-text">*Campo Obrigatório</small>
+  }
+  <ng-content select="[select-info]"></ng-content>
+</div>
+
+<ng-template #controlTemplate>
+  @switch (inputType()) {
+    @case ('currency') {
+      <input
+        #input
+        [formControl]="control"
+        [id]="inputId"
+        [type]="type()"
+        [attr.name]="name()"
+        [attr.autocomplete]="autocomplete()"
+        [attr.inputmode]="inputMode()"
+        alguresCurrencyMask
+        [attr.placeholder]="controlPlaceholder()"
+        [options]="{ prefix: 'R$ ', thousands: '.', decimal: ',' }"
+        [required]="required"
+        [readonly]="readonlyField()"
+        [attr.aria-label]="ariaLabelText()"
+        [class]="controlClass()"
+      >
+      @if (iconRight()) {
+        <span class="algures-input-icon right" [innerHTML]="iconRight() | safeHtml"></span>
+      }
+
+      @if (iconLeft()) {
+        <span class="algures-input-icon left" [innerHTML]="iconLeft() | safeHtml"></span>
+      }
+
+      @if (showValidationLoader()) {
+        <span class="algures-input-loading" aria-hidden="true">
+          <span class="fc-spinner-border fc-spinner-border-sm"></span>
+        </span>
+      }
+    }
+    @case ('comment') {
+      <textarea
+        #input
+        [formControl]="control"
+        [id]="inputId"
+        [rows]="rows()"
+        [attr.placeholder]="controlPlaceholder()"
+        [required]="required"
+        [readonly]="readonlyField()"
+        [attr.aria-label]="ariaLabelText()"
+        [class]="controlClass()"
+      ></textarea>
+    }
+    @default {
+      <input
+        #input
+        [formControl]="control"
+        [id]="inputId"
+        [type]="type()"
+        [attr.name]="name()"
+        [attr.autocomplete]="autocomplete()"
+        [attr.inputmode]="inputMode()"
+        [alguresMask]="mask()"
+        [attr.placeholder]="controlPlaceholder()"
+        [required]="required"
+        [readonly]="readonlyField()"
+        [attr.aria-label]="ariaLabelText()"
+        [class]="controlClass()"
+      >
+      @if (iconRight()) {
+        <span class="algures-input-icon right" [innerHTML]="iconRight() | safeHtml"></span>
+      }
+
+      @if (iconLeft()) {
+        <span class="algures-input-icon left" [innerHTML]="iconLeft() | safeHtml"></span>
+      }
+
+      @if (showValidationLoader()) {
+        <span class="algures-input-loading" aria-hidden="true">
+          <span class="fc-spinner-border fc-spinner-border-sm"></span>
+        </span>
+      }
+    }
+  }
+</ng-template>
+
