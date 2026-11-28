@@ -14,10 +14,10 @@ O pacote gerado fica em `dist/algures-components`.
 ## Instalar diretamente do GitHub
 
 Cada versão consumível deve ter uma tag Git correspondente. Depois de publicar a tag
-`v0.2.0` no GitHub, instale no projeto Angular consumidor com:
+`v0.2.1` no GitHub, instale no projeto Angular consumidor com:
 
 ```bash
-npm install github:Jhonnata/algures-components#v0.2.0
+npm install github:Jhonnata/algures-components#v0.2.1
 ```
 
 O script `prepare` compila a biblioteca durante a instalação; os metadados do pacote
