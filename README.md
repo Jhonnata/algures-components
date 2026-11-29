@@ -1,6 +1,6 @@
 # @algures/components
 
-Biblioteca de componentes standalone para Angular 21.
+Biblioteca de componentes standalone para Angular 22.3.
 
 ## Desenvolvimento
 
