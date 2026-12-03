@@ -1,8 +1,12 @@
 {
   "name": "@algures/components",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Biblioteca de componentes reutilizáveis Algures para Angular",
   "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Jhonnata/algures-components"
+  },
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"

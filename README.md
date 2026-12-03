@@ -14,10 +14,10 @@ O pacote gerado fica em `dist/algures-components`.
 ## Instalar diretamente do GitHub
 
 Cada versão consumível deve ter uma tag Git correspondente. Depois de publicar a tag
-`v0.2.2` no GitHub, instale no projeto Angular consumidor com:
+`v0.2.3` no GitHub, instale no projeto Angular consumidor com:
 
 ```bash
-npm install github:Jhonnata/algures-components#v0.2.2
+npm install github:Jhonnata/algures-components#v0.2.3
 ```
 
 O script `prepare` compila a biblioteca durante a instalação; os metadados do pacote
@@ -35,8 +35,8 @@ do npm quando uma tag `v*` é enviada. Configure um secret de repositório chama
 Depois, atualize a versão no `package.json`, faça commit e envie uma tag igual à versão:
 
 ```bash
-git tag v0.2.2
-git push origin v0.2.2
+git tag v0.2.3
+git push origin v0.2.3
 ```
 
 O workflow verifica se a tag corresponde ao campo `version`, instala dependências,
@@ -44,6 +44,12 @@ builda a biblioteca e publica com provenance. Depois da publicação, instale pe
 
 ```bash
 npm install @algures/components
+```
+
+Para instalar especificamente esta versão:
+
+```bash
+npm install @algures/components@0.2.3
 ```
 
 ## Componentes incluídos
