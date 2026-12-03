@@ -83,7 +83,6 @@ export class AlguresPaginationComponent implements ControlValueAccessor, OnInit 
   private _page = signal<number>(1);
   private previousItemsPerPage = signal<number | undefined>(undefined);
 
-  inputPage = input(1, {alias: 'page', transform: numberAttribute});
   inputTotalPages = input(0, {alias: 'total-pages', transform: numberAttribute});
   totalItems = model(0, {alias: 'total-items'});
   itemsPerPage = input(10, {alias: 'items-per-page', transform: (v: number) => v < 1 ? Infinity : v});
@@ -178,9 +177,7 @@ export class AlguresPaginationComponent implements ControlValueAccessor, OnInit 
   }
 
   updatePage(page: any): void {
-    // @ts-ignore
-
-    this.page.set(page, {emitEvent: false});
+    this.page.set(page);
   }
 
   selectPage(page: number, event?: Event): void {
