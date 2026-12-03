@@ -7,16 +7,15 @@ import {
     SortHeaderArrowPosition
 } from "./sort";
 import {
-  AfterViewInit, booleanAttribute,
+  AfterViewInit, booleanAttribute, effect,
   ChangeDetectionStrategy, ChangeDetectorRef,
   Component, ElementRef, Inject,
-  Input,
+  input,
   OnDestroy,
   OnInit, Optional,
   ViewEncapsulation
 } from "@angular/core";
 import {merge, Subscription} from "rxjs";
-import {BooleanInput, coerceBooleanProperty} from "@angular/cdk/coercion";
 import {SortHeaderIntl} from "./sort-header-intl";
 import {AriaDescriber, FocusMonitor} from "@angular/cdk/a11y";
 import {ENTER, SPACE} from "@angular/cdk/keycodes";
@@ -50,7 +49,6 @@ interface SortHeaderColumnDef {
     },
     encapsulation: ViewEncapsulation.None,
     changeDetection: ChangeDetectionStrategy.OnPush,
-    inputs: ['disabled'],
     animations: [
         algSortAnimations.indicator,
         algSortAnimations.leftPointer,
@@ -70,35 +68,31 @@ export class SortHeader  implements NySortable, OnDestroy, OnInit, AfterViewInit
     _arrowDirection: string | undefined = '';
     _disableViewStateAnimation = false;
 
-    // @ts-ignore
-    @Input('alg-sort-header') id: string;
-    @Input() arrowPosition: SortHeaderArrowPosition = 'after';
-    @Input() start: SortDirection = 'asc';
+    readonly idInput = input('', {alias: 'alg-sort-header'});
+    readonly arrowPositionInput = input<SortHeaderArrowPosition | undefined>(undefined, {alias: 'arrowPosition'});
+    readonly startInput = input<SortDirection>('asc', {alias: 'start'});
+    readonly sortActionDescription = input('Sort');
+    readonly disableClearInput = input(false, {alias: 'disableClear', transform: booleanAttribute});
+    readonly disabled = input(false, {transform: booleanAttribute});
+    private defaultArrowPosition?: SortHeaderArrowPosition;
 
-    @Input()
-    get sortActionDescription(): string {
-        return this._sortActionDescription;
+    get id(): string {
+        return this.idInput() || this._columnDef?.name || '';
     }
 
-    set sortActionDescription(value: string) {
-        this._updateSortActionDescription(value);
+    get arrowPosition(): SortHeaderArrowPosition {
+        return this.arrowPositionInput() ?? this.defaultArrowPosition ?? 'after';
     }
 
-    private _sortActionDescription: string = 'Sort';
+    get start(): SortDirection {
+        return this.startInput();
+    }
 
-    @Input()
     get disableClear(): boolean {
-        return this._disableClear;
+        return this.disableClearInput();
     }
 
-    set disableClear(v: BooleanInput) {
-        this._disableClear = coerceBooleanProperty(v);
-    }
-
-    private _disableClear: boolean = false;
-
-  @Input({transform: booleanAttribute})
-  disabled: boolean = false;
+    private lastSortActionDescription = '';
 
     constructor(
         public _intl: SortHeaderIntl,
@@ -116,23 +110,21 @@ export class SortHeader  implements NySortable, OnDestroy, OnInit, AfterViewInit
     ) {
 
         if (defaultOptions?.arrowPosition) {
-            this.arrowPosition = defaultOptions?.arrowPosition;
+            this.defaultArrowPosition = defaultOptions.arrowPosition;
         }
         this._handleStateChanges();
+        effect(() => this._updateSortActionDescription(this.sortActionDescription()));
     }
 
 
     ngOnInit() {
-        if (!this.id && this._columnDef) {
-            this.id = this._columnDef.name;
-        }
         this._updateArrowDirection();
 
         // @ts-ignore
         this._setAnimationTransitionState({toState: this._isSorted() ? 'active' : this._arrowDirection});
         this._sort.register(this);
         this._sortButton = this._elementRef.nativeElement.querySelector('.alg-sort-header-container')!;
-        this._updateSortActionDescription(this._sortActionDescription);
+        this._updateSortActionDescription(this.sortActionDescription());
     }
 
     ngAfterViewInit() {
@@ -195,8 +187,8 @@ export class SortHeader  implements NySortable, OnDestroy, OnInit, AfterViewInit
 
     _isSorted() {
         return (
-            this._sort.active == this.id &&
-            (this._sort.direction === 'asc' || this._sort.direction === 'desc')
+            this._sort.active() == this.id &&
+            (this._sort.direction() === 'asc' || this._sort.direction() === 'desc')
         );
     }
 
@@ -213,11 +205,11 @@ export class SortHeader  implements NySortable, OnDestroy, OnInit, AfterViewInit
 
 
     _updateArrowDirection() {
-        this._arrowDirection = this._isSorted() ? this._sort.direction : this.start || this._sort.start;
+        this._arrowDirection = this._isSorted() ? this._sort.direction() : this.start || this._sort.start();
     }
 
     _isDisabled() {
-        return this._sort.disabled || this.disabled;
+        return this._sort.disabled() || this.disabled();
     }
 
     _getAriaSortAttribute() {
@@ -225,7 +217,7 @@ export class SortHeader  implements NySortable, OnDestroy, OnInit, AfterViewInit
             return 'none';
         }
 
-        return this._sort.direction == 'asc' ? 'ascending' : 'descending';
+        return this._sort.direction() == 'asc' ? 'ascending' : 'descending';
     }
 
     /** Whether the arrow inside the sort header should be rendered. */
@@ -234,19 +226,20 @@ export class SortHeader  implements NySortable, OnDestroy, OnInit, AfterViewInit
     }
 
     private _updateSortActionDescription(newDescription: string) {
+        if (newDescription === this.lastSortActionDescription) return;
 
         if (this._sortButton) {
-            this._ariaDescriber?.removeDescription(this._sortButton, this._sortActionDescription);
+            this._ariaDescriber?.removeDescription(this._sortButton, this.lastSortActionDescription);
             this._ariaDescriber?.describe(this._sortButton, newDescription);
         }
 
-        this._sortActionDescription = newDescription;
+        this.lastSortActionDescription = newDescription;
     }
 
     /** Handles changes in the sorting state. */
     private _handleStateChanges() {
         this._rerenderSubscription = merge(
-            this._sort.sortChange,
+            this._sort._sortChanges,
             this._sort._stateChanges,
             this._intl.changes,
         ).subscribe(() => {

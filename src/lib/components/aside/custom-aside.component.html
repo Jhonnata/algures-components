@@ -1,25 +1,25 @@
 <div
   class="alg-custom-aside__backdrop"
-  [class.alg-custom-aside__backdrop--visible]="isOpen"
-  [attr.aria-hidden]="!isOpen"
+  [class.alg-custom-aside__backdrop--visible]="isOpen()"
+  [attr.aria-hidden]="!isOpen()"
   (click)="onBackdropClick()"
 ></div>
 
 <section
   class="alg-custom-aside__panel"
   [ngClass]="panelClassName"
-  [class.alg-custom-aside__panel--open]="isOpen"
-  [class.alg-custom-aside__panel--left]="panelPosition === 'left'"
-  [style.width]="panelWidth"
-  [attr.aria-hidden]="!isOpen"
-  [attr.aria-label]="title || 'Painel lateral'"
-  [attr.inert]="isOpen ? null : ''"
+  [class.alg-custom-aside__panel--open]="isOpen()"
+  [class.alg-custom-aside__panel--left]="panelPosition() === 'left'"
+  [style.width]="panelWidth()"
+  [attr.aria-hidden]="!isOpen()"
+  [attr.aria-label]="title() || 'Painel lateral'"
+  [attr.inert]="isOpen() ? null : ''"
   role="dialog"
-  [attr.aria-modal]="isOpen ? 'true' : null"
+  [attr.aria-modal]="isOpen() ? 'true' : null"
 >
-  @if (title || isOpen) {
+  @if (title() || isOpen()) {
     <header class="alg-custom-aside__header">
-      <h2 class="alg-custom-aside__title">{{ title }}</h2>
+      <h2 class="alg-custom-aside__title">{{ title() }}</h2>
       <button type="button" class="alg-custom-aside__close" [attr.aria-label]="closeLabel()" (click)="close()">
         <span aria-hidden="true">×</span>
       </button>
@@ -28,8 +28,8 @@
 
   <div class="alg-custom-aside__content">
     <ng-content />
-    @for (entry of entries; track entry.id) {
-      <div class="alg-custom-aside__entry" [hidden]="entry.id !== activeId">
+    @for (entry of entries(); track entry.id) {
+      <div class="alg-custom-aside__entry" [hidden]="entry.id !== activeId()">
         <ng-container [cdkPortalOutlet]="entry.portal" (attached)="attached($event, entry.id)" />
       </div>
     }

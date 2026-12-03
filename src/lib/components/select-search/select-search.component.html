@@ -1,24 +1,24 @@
 <div class="alg-select-search">
-  <label class="alg-select-search__label" [for]="'alg-select-' + label">{{ label }}</label>
+  <label class="alg-select-search__label" [for]="'alg-select-' + label()">{{ label() }}</label>
   <input
     class="alg-select-search__filter"
     type="search"
     [formControl]="dropDownFilterCtrl"
-    [placeholder]="placeholderLabel"
-    [attr.aria-label]="placeholderLabel"
+    [placeholder]="placeholderLabel()"
+    [attr.aria-label]="placeholderLabel()"
   />
   <select
     class="alg-select-search__control"
-    [id]="'alg-select-' + label"
+    [id]="'alg-select-' + label()"
     [formControl]="dropDownCtrl"
-    [required]="required"
+    [required]="required()"
     (blur)="markTouched()"
   >
-    <option value="">{{ noEntriesFoundLabel }}</option>
+    <option value="">{{ noEntriesFoundLabel() }}</option>
     @for (item of filteredList(); track trackByFn($index, item)) {
       <option [value]="getOptionValue(item)">{{ getOptionLabel(item) }}</option>
     }
   </select>
-  @if (error) { <div class="alg-select-search__error" role="alert">{{ error }}</div> }
-  @if (required) { <div class="alg-select-search__hint">* Campo obrigatório</div> }
+  @if (error()) { <div class="alg-select-search__error" role="alert">{{ error() }}</div> }
+  @if (required()) { <div class="alg-select-search__hint">* Campo obrigatório</div> }
 </div>

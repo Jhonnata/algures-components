@@ -3,7 +3,6 @@ import {
   Component,
   computed,
   effect,
-  EventEmitter,
   forwardRef,
   input, model,
   output,

@@ -2,11 +2,11 @@ import {
   booleanAttribute,
   ChangeDetectorRef,
   Component, computed, effect,
-  ElementRef, EventEmitter,
+  ElementRef,
   forwardRef,
   inject,
   input, model, numberAttribute,
-  OnInit, Output, output,
+  OnInit, output,
   Provider, signal, TemplateRef
 } from '@angular/core';
 import {ControlValueAccessor, NG_VALUE_ACCESSOR} from '@angular/forms';
@@ -77,8 +77,8 @@ export class AlguresPaginationComponent implements ControlValueAccessor, OnInit 
 
   numPages = output<number>();
   // pageChanged = output<PageChangedEvent>();
-  @Output() readonly pageChanged: EventEmitter<PageChangedEvent> = new EventEmitter<PageChangedEvent>();
-  @Output() readonly currentPage: EventEmitter<NPageEvent> = new EventEmitter<NPageEvent>();
+  readonly pageChanged = output<PageChangedEvent>();
+  readonly currentPage = output<NPageEvent>();
 
   private _page = signal<number>(1);
   private previousItemsPerPage = signal<number | undefined>(undefined);

@@ -1,9 +1,9 @@
 import {
     Directive,
     ElementRef, forwardRef, HostListener,
+    input,
     Inject,
     InjectionToken,
-    Input,
     KeyValueDiffer,
     KeyValueDiffers,
     Optional
@@ -536,11 +536,9 @@ export const CURRENCYMASKDIRECTIVE_VALUE_ACCESSOR: any = {
     }],
 })
 export class AlguresCurrencyMaskDirective {
-// @ts-ignore
-    @Input() max: number;
-    // @ts-ignore
-    @Input() min: number;
-    @Input() options: any = {};
+    readonly max = input<number | undefined>(undefined);
+    readonly min = input<number | undefined>(undefined);
+    readonly options = input<Record<string, any>>({});
 
     // @ts-ignore
     inputHandler: InputHandler;
@@ -569,18 +567,20 @@ export class AlguresCurrencyMaskDirective {
     }
 
     ngAfterViewInit() {
-        this.elementRef.nativeElement.style.textAlign = this.options.align ? this.options.align : this.optionsTemplate.align;
+        const options = this.options();
+        this.elementRef.nativeElement.style.textAlign = options.align ? options.align : this.optionsTemplate.align;
     }
 
     ngDoCheck() {
-        if (this.keyValueDiffer.diff(this.options)) {
-            this.elementRef.nativeElement.style.textAlign = this.options.align ? this.options.align : this.optionsTemplate.align;
-            this.inputHandler.updateOptions((<any>Object).assign({}, this.optionsTemplate, this.options));
+        const options = this.options();
+        if (this.keyValueDiffer.diff(options)) {
+            this.elementRef.nativeElement.style.textAlign = options.align ? options.align : this.optionsTemplate.align;
+            this.inputHandler.updateOptions((<any>Object).assign({}, this.optionsTemplate, options));
         }
     }
 
     ngOnInit() {
-        this.inputHandler = new InputHandler(this.elementRef.nativeElement, (<any>Object).assign({}, this.optionsTemplate, this.options));
+        this.inputHandler = new InputHandler(this.elementRef.nativeElement, (<any>Object).assign({}, this.optionsTemplate, this.options()));
     }
 
     @HostListener("blur", ["$event"])
@@ -654,11 +654,11 @@ export class AlguresCurrencyMaskDirective {
     validate(abstractControl: AbstractControl): { [key: string]: any } {
         let result: any = {};
 
-        if (abstractControl.value > this.max) {
+        if (this.max() != null && abstractControl.value > this.max()!) {
             result.max = true;
         }
 
-        if (abstractControl.value < this.min) {
+        if (this.min() != null && abstractControl.value < this.min()!) {
             result.min = true;
         }
 

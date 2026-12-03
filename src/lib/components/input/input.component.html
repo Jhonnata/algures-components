@@ -60,7 +60,7 @@
   @if (helpText()) {
     <div class="fc-form-text">{{ helpText() }}</div>
   }
-  @if (required) {
+  @if (required()) {
     <small class="fc-form-text">*Campo Obrigatório</small>
   }
   <ng-content select="[select-info]"></ng-content>
@@ -80,7 +80,7 @@
         alguresCurrencyMask
         [attr.placeholder]="controlPlaceholder()"
         [options]="{ prefix: 'R$ ', thousands: '.', decimal: ',' }"
-        [required]="required"
+        [required]="required()"
         [readonly]="readonlyField()"
         [attr.aria-label]="ariaLabelText()"
         [class]="controlClass()"
@@ -106,7 +106,7 @@
         [id]="inputId"
         [rows]="rows()"
         [attr.placeholder]="controlPlaceholder()"
-        [required]="required"
+        [required]="required()"
         [readonly]="readonlyField()"
         [attr.aria-label]="ariaLabelText()"
         [class]="controlClass()"
@@ -123,7 +123,7 @@
         [attr.inputmode]="inputMode()"
         [alguresMask]="mask()"
         [attr.placeholder]="controlPlaceholder()"
-        [required]="required"
+        [required]="required()"
         [readonly]="readonlyField()"
         [attr.aria-label]="ariaLabelText()"
         [class]="controlClass()"

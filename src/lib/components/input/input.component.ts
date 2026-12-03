@@ -3,9 +3,10 @@ import {
   Component,
   computed,
   ElementRef,
+  effect,
   inject,
   input,
-  Input,
+  model,
   numberAttribute,
   OnDestroy,
   OnInit,
@@ -23,7 +24,6 @@ import {
   NG_VALUE_ACCESSOR
 } from "@angular/forms";
 import {Subject, Subscription} from "rxjs";
-import {BooleanInput, coerceBooleanProperty} from "@angular/cdk/coercion";
 import {FocusMonitor} from "@angular/cdk/a11y";
 import {NgTemplateOutlet} from '@angular/common';
 import {AlguresCurrencyMaskDirective} from '../shared/algures-currency-mask.directive';
@@ -153,8 +153,11 @@ export class InputComponent implements ControlValueAccessor, OnInit, AfterViewIn
   placeholder = input<string | null | undefined>(undefined);
   currencyPlaceholder = input<string>('0.00', {alias: 'currency-placeholder'});
 
-  private _required: boolean = false;
-  private _disabled: boolean = false;
+  readonly required = input(false, {transform: booleanAttribute});
+  readonly disabled = input(false, {transform: booleanAttribute});
+  private readonly cvaDisabled = signal(false);
+  readonly isDisabled = computed(() => this.disabled() || this.cvaDisabled());
+  readonly value = model<any>(null);
   private valueSub?: Subscription;
   private statusSub?: Subscription;
   private controlEventsSub?: Subscription;
@@ -167,7 +170,21 @@ export class InputComponent implements ControlValueAccessor, OnInit, AfterViewIn
     private _elementRef: ElementRef<HTMLElement>,
     private _focusMonitor: FocusMonitor
   ) {
-    this.updateValidators();
+    effect(() => this.updateValidators());
+    effect(() => {
+      const disabled = this.isDisabled();
+      if (disabled) this.control.disable({emitEvent: false});
+      else this.control.enable({emitEvent: false});
+      this.stateChanges.next();
+    });
+    effect(() => {
+      const value = this.value();
+      if (this.control.value !== value) {
+        this.control.setValue(value ?? null, {emitEvent: false});
+        this.hasValue.set(this.isTruthyValue(value));
+        this.scheduleMaskViewSync(true);
+      }
+    });
 
     // Sincroniza mudanças do controle interno
     this.valueSub = this.control.valueChanges.subscribe(value => {
@@ -183,6 +200,7 @@ export class InputComponent implements ControlValueAccessor, OnInit, AfterViewIn
       }
 
       this.hasValue.set(this.isTruthyValue(newValue));
+      this.value.set(newValue);
       this.onChange(newValue);
       this.getControl()?.markAsDirty();
       this.validationTick.update(v => v + 1);
@@ -221,40 +239,6 @@ export class InputComponent implements ControlValueAccessor, OnInit, AfterViewIn
   };
   onTouched = () => {
   };
-
-  @Input()
-  get required(): boolean {
-    return this._required;
-  }
-
-  set required(value: BooleanInput) {
-    this._required = coerceBooleanProperty(value);
-    this.updateValidators();
-    this.stateChanges.next();
-  }
-
-  @Input()
-  get disabled(): boolean {
-    return this._disabled;
-  }
-
-  set disabled(value: BooleanInput) {
-    this._disabled = coerceBooleanProperty(value);
-    this._disabled ? this.control.disable({emitEvent: false}) : this.control.enable({emitEvent: false});
-    this.stateChanges.next();
-  }
-
-  @Input()
-  get value(): any {
-    return this.control.value;
-  }
-
-  set value(value: any) {
-    this.control.setValue(value ?? null, {emitEvent: false});
-    this.hasValue.set(this.isTruthyValue(value));
-    this.stateChanges.next();
-    this.scheduleMaskViewSync(true);
-  }
 
   // Computed Signals
   readonly hasLabel = computed(() => (this.label() ?? '').trim().length > 0);
@@ -485,7 +469,7 @@ export class InputComponent implements ControlValueAccessor, OnInit, AfterViewIn
 
   onContainerClick() {
     const textInput = this.getTextInputElement();
-    if (!this.disabled && !this.readonlyField() && textInput) {
+    if (!this.isDisabled() && !this.readonlyField() && textInput) {
       this._focusMonitor.focusVia(textInput, 'program');
     }
   }
@@ -500,12 +484,11 @@ export class InputComponent implements ControlValueAccessor, OnInit, AfterViewIn
   }
 
   setDisabledState(isDisabled: boolean): void {
-    this._disabled = isDisabled;
-    isDisabled ? this.control.disable({emitEvent: false}) : this.control.enable({emitEvent: false});
-    this.stateChanges.next();
+    this.cvaDisabled.set(isDisabled);
   }
 
   writeValue(value: any): void {
+    this.value.set(value ?? null);
     this.control.setValue(value ?? null, {emitEvent: false});
     this.hasValue.set(this.isTruthyValue(value));
     this.validationTick.update((v) => v + 1);
@@ -713,7 +696,7 @@ export class InputComponent implements ControlValueAccessor, OnInit, AfterViewIn
   }
 
   private updateValidators(): void {
-    const validators = this.required ? [Validators.required] : [];
+    const validators = this.required() ? [Validators.required] : [];
     this.control.setValidators(validators);
     this.control.updateValueAndValidity({emitEvent: false});
   }

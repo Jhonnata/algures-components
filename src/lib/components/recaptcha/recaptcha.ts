@@ -1,10 +1,9 @@
 import {
   Component,
-  EventEmitter,
-  Input,
+  input,
   OnDestroy,
   OnInit,
-  Output,
+  output,
   PLATFORM_ID,
   inject,
 } from '@angular/core';
@@ -32,7 +31,7 @@ let recaptchaV3Loaded = false;
  * Não renderiza nenhum widget visível. O token é obtido silenciosamente.
  * - O badge do Google fica oculto por padrão (legalmente permitido com divulgação adequada).
  * - Chame `execute(action?)` para obter um token programmaticamente, ou
- *   use o `Input` `(resolved)` que é emitido automaticamente ao carregar.
+ *   use o evento `(resolved)` que é emitido automaticamente ao carregar.
  *
  * @example v3
  * ```html
@@ -48,16 +47,16 @@ let recaptchaV3Loaded = false;
 })
 export class Recaptcha implements OnInit, OnDestroy {
   /** Versão do reCAPTCHA: 'v2' (checkbox visível) ou 'v3' (invisível). */
-  @Input() version: 'v2' | 'v3' = 'v2';
+  readonly version = input<'v2' | 'v3'>('v2');
 
   /** Ação para o reCAPTCHA v3 (usada para análise de risco no console do Google). */
-  @Input() action = 'submit';
+  readonly action = input('submit');
 
   /** Emite o token gerado pelo reCAPTCHA. */
-  @Output() resolved = new EventEmitter<string>();
+  readonly resolved = output<string>();
 
   /** Emite em caso de erro (apenas v2). */
-  @Output() error = new EventEmitter<void>();
+  readonly error = output<void>();
 
   private readonly platformId = inject(PLATFORM_ID);
   private widgetId: number | null = null;
@@ -70,7 +69,7 @@ export class Recaptcha implements OnInit, OnDestroy {
   ngOnInit(): void {
     if (!isPlatformBrowser(this.platformId)) return;
 
-    if (this.version === 'v3') {
+    if (this.version() === 'v3') {
       this.loadV3Script();
     } else {
       this.loadV2Script();
@@ -80,7 +79,7 @@ export class Recaptcha implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     if (!isPlatformBrowser(this.platformId)) return;
 
-    if (this.version === 'v2' && this.widgetId !== null) {
+    if (this.version() === 'v2' && this.widgetId !== null) {
       try {
         window.grecaptcha?.reset(this.widgetId);
       } catch (e) {
@@ -96,9 +95,9 @@ export class Recaptcha implements OnInit, OnDestroy {
    * Retorna uma Promise para que possa ser usada em fluxos async/await.
    */
   execute(action?: string): Promise<string> {
-    const act = action ?? this.action;
+    const act = action ?? this.action();
 
-    if (this.version !== 'v3') {
+    if (this.version() !== 'v3') {
       console.warn('[reCAPTCHA] execute() só está disponível na versão v3.');
       return Promise.resolve('');
     }
@@ -132,14 +131,14 @@ export class Recaptcha implements OnInit, OnDestroy {
 
   /** (v2) Reseta o widget. */
   reset(): void {
-    if (this.version === 'v2' && this.widgetId !== null && window.grecaptcha) {
+    if (this.version() === 'v2' && this.widgetId !== null && window.grecaptcha) {
       window.grecaptcha.reset(this.widgetId);
     }
   }
 
   /** (v2) Retorna o token atual sem emitir evento. */
   getResponse(): string | null {
-    if (this.version === 'v2' && this.widgetId !== null && window.grecaptcha) {
+    if (this.version() === 'v2' && this.widgetId !== null && window.grecaptcha) {
       return window.grecaptcha.getResponse(this.widgetId);
     }
     return null;

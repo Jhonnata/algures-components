@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, OnDestroy, Optional, Output, Self, signal, computed} from '@angular/core';
+import {Component, computed, effect, input, model, OnDestroy, Optional, output, Self, signal} from '@angular/core';
 import {ControlValueAccessor, FormControl, NgControl, ReactiveFormsModule} from '@angular/forms';
 import {Subscription} from 'rxjs';
 
@@ -12,36 +12,24 @@ type AnyItem = Record<string, any>;
   imports: [ReactiveFormsModule],
 })
 export class SelectSearch implements ControlValueAccessor, OnDestroy {
-  private readonly _data = signal<AnyItem[]>([]);
-  @Input()
-  get data(): AnyItem[] { return this._data(); }
-  set data(value: AnyItem[] | null | undefined) { this._data.set(value ?? []); }
-
-  private readonly _value = signal<any>('');
-  @Input()
-  get value(): any { return this._value(); }
-  set value(value: any) {
-    this._value.set(value);
-    this.dropDownCtrl.setValue(value, {emitEvent: false});
-  }
-
-  @Input() appearance: 'fill' | 'outline' = 'fill';
-  @Input() label = 'Label';
-  @Input() placeholderLabel = 'Search...';
-  @Input() noEntriesFoundLabel = 'Not found';
-  @Input() error = '';
-  @Input() required = false;
-  @Input() optionLabel: string[] = ['name'];
-  @Input() optionValue: string = 'id';
-
-  @Output() readonly selectionChange = new EventEmitter<any>();
+  readonly data = input<AnyItem[]>([]);
+  readonly value = model<any>('');
+  readonly appearance = input<'fill' | 'outline'>('fill');
+  readonly label = input('Label');
+  readonly placeholderLabel = input('Search...');
+  readonly noEntriesFoundLabel = input('Not found');
+  readonly error = input('');
+  readonly required = input(false);
+  readonly optionLabel = input<string[]>(['name']);
+  readonly optionValue = input('id');
+  readonly selectionChange = output<any>();
 
   readonly dropDownCtrl = new FormControl<any>(null);
   readonly dropDownFilterCtrl = new FormControl<string>('');
   private readonly search = signal('');
   readonly filteredList = computed(() => {
     const term = normalizeText(this.search().trim());
-    const list = this._data();
+    const list = this.data();
     if (!term || term.length <= 2) return list;
     return list.filter(item => normalizeText(this.getOptionLabel(item)).includes(term)
       || String(this.getValue(item) ?? '').toLowerCase().includes(term));
@@ -53,10 +41,16 @@ export class SelectSearch implements ControlValueAccessor, OnDestroy {
 
   constructor(@Self() @Optional() public ngControl: NgControl | null) {
     if (ngControl) ngControl.valueAccessor = this;
+    effect(() => {
+      const value = this.value();
+      if (this.dropDownCtrl.value !== value) {
+        this.dropDownCtrl.setValue(value, {emitEvent: false});
+      }
+    });
     this.subscriptions.push(
       this.dropDownFilterCtrl.valueChanges.subscribe(value => this.search.set(value ?? '')),
       this.dropDownCtrl.valueChanges.subscribe(value => {
-        this._value.set(value);
+        this.value.set(value);
         this.onChange(value);
         this.selectionChange.emit(value);
       }),
@@ -68,11 +62,11 @@ export class SelectSearch implements ControlValueAccessor, OnDestroy {
   trackByFn = (_index: number, item: AnyItem): string => String(this.getValue(item) ?? _index);
   getOptionValue(item: AnyItem): any { return this.getValue(item); }
   getOptionLabel(item: AnyItem): string {
-    return this.optionLabel.map(field => String(item?.[field] ?? '')).filter(Boolean).join(' - ');
+    return this.optionLabel().map(field => String(item?.[field] ?? '')).filter(Boolean).join(' - ');
   }
-  private getValue(item: AnyItem): any { return item?.[this.optionValue]; }
+  private getValue(item: AnyItem): any { return item?.[this.optionValue()]; }
 
-  writeValue(value: any): void { this.value = value; }
+  writeValue(value: any): void { this.value.set(value); }
   registerOnChange(fn: (value: any) => void): void { this.onChange = fn; }
   registerOnTouched(fn: () => void): void { this.onTouched = fn; }
   setDisabledState(disabled: boolean): void {
