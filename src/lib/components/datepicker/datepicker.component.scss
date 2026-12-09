@@ -13,7 +13,21 @@
   width: 100%;
 }
 
-.alg-datepicker-input.has-clear .form-control { padding-right: 2.25rem; }
+.alg-datepicker-input.is-disabled { pointer-events: none; }
+
+:host ::ng-deep .alg-datepicker-input alg-input {
+  display: block;
+  width: 100%;
+}
+
+/* O campo é só leitura, mas abre o calendário: aparência e cursor de campo clicável. */
+:host ::ng-deep .alg-datepicker-input input:not(:disabled) {
+  cursor: pointer;
+}
+
+:host ::ng-deep .alg-datepicker-input.has-clear input {
+  padding-right: 2.25rem;
+}
 
 .datepicker-clear {
   position: absolute;
@@ -30,10 +44,20 @@
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: #9ca3af;
+  color: var(--alg-muted-color, #9ca3af);
   font-size: 20px;
   line-height: 1;
   cursor: pointer;
+}
+
+/* O "×" fica no meio do campo, não do bloco: desconta o rótulo de cima e a mensagem de erro de baixo. */
+.label-above .datepicker-clear { top: calc(50% + 12px); }
+.has-error .datepicker-clear { top: calc(50% - 10px); }
+.label-above.has-error .datepicker-clear { top: calc(50% + 2px); }
+
+.datepicker-clear:hover {
+  background: var(--alg-pill-track-bg, #f3f4f6);
+  color: var(--alg-text-color, #374151);
 }
 
 .datepicker-layout {
@@ -177,13 +201,13 @@
 }
 
 .tod:not(.sel):not(.rs):not(.re) .dp-i {
-  border-color: #1e3a5c;
-  color: #1e3a5c;
+  border-color: var(--alg-accent-color, #1e3a5c);
+  color: var(--alg-accent-color, #1e3a5c);
   font-weight: 700;
 }
 
 .sel .dp-i {
-  background: #1e3a5c;
+  background: var(--alg-accent-color, #1e3a5c);
   color: #fff;
   font-weight: 700;
 }
@@ -194,7 +218,7 @@
 }
 
 .rs .dp-i {
-  background: #1e3a5c;
+  background: var(--alg-accent-color, #1e3a5c);
   color: #fff;
   font-weight: 700;
 }
@@ -205,7 +229,7 @@
 }
 
 .re .dp-i {
-  background: #1e3a5c;
+  background: var(--alg-accent-color, #1e3a5c);
   color: #fff;
   font-weight: 700;
 }
@@ -215,12 +239,12 @@
 }
 
 .ir .dp-i {
-  color: #1e3a5c;
+  color: var(--alg-accent-color, #1e3a5c);
   font-weight: 500;
 }
 
 .ir.tod .dp-i {
-  border-color: #1e3a5c;
+  border-color: var(--alg-accent-color, #1e3a5c);
 }
 
 .dis {
@@ -268,15 +292,15 @@
 }
 
 .pill:hover {
-  border-color: #1e3a5c;
-  color: #1e3a5c;
+  border-color: var(--alg-accent-color, #1e3a5c);
+  color: var(--alg-accent-color, #1e3a5c);
   background: #eef4fb;
 }
 
 .pill.on {
   border-width: 2px;
-  border-color: #1e3a5c;
-  color: #1e3a5c;
+  border-color: var(--alg-accent-color, #1e3a5c);
+  color: var(--alg-accent-color, #1e3a5c);
   font-weight: 700;
   background: #eef4fb;
 }

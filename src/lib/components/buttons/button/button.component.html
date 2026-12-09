@@ -7,7 +7,7 @@
   }
 } @else {
   @if (icon()) {
-    <i class="{{fsIcon()?'fs-'+fsIcon():''}} {{icon()}}" [class.me-2]="!hasBTNIcon()"></i>
+    <i class="{{fsIcon()?'fs-'+fsIcon():''}} {{icon()}}" [class.me-2]="!hasBTNIcon() && !separated()"></i>
   }
   @if (!hasBTNIcon()) {
     @if (separated()) {

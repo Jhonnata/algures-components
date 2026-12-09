@@ -1,0 +1,70 @@
+<div #host class="alg-timepicker">
+  <div class="field" [class.has-clear]="clearable() && !!value()" [class.is-disabled]="isDisabled()"
+       [class.label-above]="!!label() && inputMode() === 'default'" [class.has-error]="!!errorMessage()"
+       (click)="open()" (keydown)="onFieldKeydown($event)" (focusout)="commitText()">
+    <alg-input
+      [mode]="inputMode()"
+      [size]="inputSize()"
+      [label]="label()"
+      [placeholder]="placeholder()"
+      [disabled]="isDisabled()"
+      [value]="draft()"
+      (valueChange)="draft.set($event ?? '')"
+      [aria-label]="label() || 'Hora'"
+      [error]="!!errorMessage()"
+      [error-message]="errorMessage()"
+      [no-valid-border]="true"
+    />
+    @if (clearable() && value() && !isDisabled()) {
+      <button type="button" class="timepicker-clear" aria-label="Limpar hora" (click)="clear($event)">×</button>
+    }
+  </div>
+</div>
+
+<ng-template #panel>
+  <div class="timepicker-layout" [class.is-clock]="variant() === 'clock'" role="group" aria-label="Escolher hora"
+       (keydown)="onPanelKeydown($event)">
+    @if (variant() === 'clock') {
+      <div class="clock-header">
+        <button type="button" class="digits" [attr.aria-pressed]="clockUnit() === 'hour'" aria-label="Escolher a hora"
+                (click)="clockUnit.set('hour')">{{ hourText() }}</button>
+        <span aria-hidden="true">:</span>
+        <button type="button" class="digits" [attr.aria-pressed]="clockUnit() === 'minute'" aria-label="Escolher os minutos"
+                (click)="clockUnit.set('minute')">{{ minuteText() }}</button>
+      </div>
+      <alg-clock-dial
+        [unit]="clockUnit()"
+        [options]="clockUnit() === 'hour' ? hours() : minutes()"
+        [selected]="clockUnit() === 'hour' ? selectedHour() : selectedMinute()"
+        (changed)="clockUnit() === 'hour' ? pickHour($event) : setMinute($event)"
+        (released)="onClockReleased()"
+      />
+      <div class="actions">
+        <button type="button" class="now" (click)="now()">Agora</button>
+        <button type="button" class="now ok" (click)="finish()">OK</button>
+      </div>
+    } @else {
+      <div class="columns">
+        <div class="column" data-column="hour">
+          <span class="caption">Hora</span>
+          <div class="options">
+            @for (hour of hours(); track hour.number) {
+              <button type="button" class="option" [disabled]="hour.disabled" [attr.aria-pressed]="hour.number === selectedHour()"
+                      (click)="pickHour(hour.number)">{{ hour.text }}</button>
+            }
+          </div>
+        </div>
+        <div class="column" data-column="minute">
+          <span class="caption">Min</span>
+          <div class="options">
+            @for (minute of minutes(); track minute.number) {
+              <button type="button" class="option" [disabled]="minute.disabled" [attr.aria-pressed]="minute.number === selectedMinute()"
+                      (click)="pickMinute(minute.number)">{{ minute.text }}</button>
+            }
+          </div>
+        </div>
+      </div>
+      <button type="button" class="now" (click)="now()">Agora</button>
+    }
+  </div>
+</ng-template>

@@ -1,17 +1,20 @@
 <div #host class="alg-datepicker">
   @if (showInput()) {
-    <div class="alg-datepicker-input" [class.has-clear]="clearable() && hasSelection()" (click)="toggle()">
-      <input
-        type="text"
-        class="form-control"
+    <div class="alg-datepicker-input" [class.has-clear]="clearable() && hasSelection()" [class.is-disabled]="disabled()"
+         [class.label-above]="!!label() && inputMode() === 'default'" [class.has-error]="!!errorMessage()"
+         (click)="toggle()" (keydown.enter)="onFieldKey($event)" (keydown.space)="onFieldKey($event)">
+      <alg-input
+        [mode]="inputMode()"
+        [size]="inputSize()"
+        [label]="label()"
         [placeholder]="placeholder()"
         [readonly]="true"
         [disabled]="disabled()"
         [value]="displayValue()"
-        [attr.aria-label]="placeholder()"
-        [attr.aria-expanded]="isOpen()"
-        (keydown.enter)="$event.preventDefault(); toggle()"
-        (keydown.space)="$event.preventDefault(); toggle()"
+        [aria-label]="label() || placeholder()"
+        [error]="!!errorMessage()"
+        [error-message]="errorMessage()"
+        [no-valid-border]="true"
       />
       @if (clearable() && hasSelection()) {
         <button type="button" class="datepicker-clear" aria-label="Limpar período" (click)="clearSelection($event)">×</button>

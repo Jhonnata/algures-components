@@ -12,11 +12,12 @@ import {
   ICalendarDay
 } from './datepicker.model';
 import {NgClass, NgTemplateOutlet} from '@angular/common';
+import {InputComponent, InputMode, InputSize} from '../input/input.component';
 
 @Component({
   selector: 'alg-datepicker',
   standalone: true,
-  imports: [NgClass, NgTemplateOutlet],
+  imports: [NgClass, NgTemplateOutlet, InputComponent],
   templateUrl: './datepicker.component.html',
   styleUrl: './datepicker.component.scss',
 })
@@ -42,6 +43,12 @@ export class AlguresDatepickerComponent implements AfterViewInit, OnDestroy {
   theme = input<DatepickerTheme>('default');
   size = input<DatepickerSize>('default');
   placeholder = input('Selecione a data');
+  /** Rótulo do campo; com `input-mode="floating-label"` fica dentro dele, como nos outros campos. */
+  label = input('');
+  inputMode = input<InputMode>('default', {alias: 'input-mode'});
+  inputSize = input<InputSize>('md', {alias: 'input-size'});
+  /** Mensagem de erro abaixo do campo (também marca o campo como inválido). */
+  errorMessage = input('', {alias: 'error-message'});
   disabled = input(false);
   dual = input(false, {transform: booleanAttribute});
 
@@ -135,6 +142,13 @@ export class AlguresDatepickerComponent implements AfterViewInit, OnDestroy {
     this.opened.set(true);
     this.openOverlay();
     this.scheduleFocus(this.focusedDate()!);
+  }
+
+  /** Enter e espaço abrem o calendário pelo campo; nos botões (limpar) vale o clique deles. */
+  onFieldKey(event: Event): void {
+    if (!(event.target instanceof HTMLInputElement)) return;
+    event.preventDefault();
+    this.toggle();
   }
 
   toggle(): void {

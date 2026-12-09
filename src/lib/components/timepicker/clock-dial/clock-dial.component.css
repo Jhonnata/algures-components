@@ -1,0 +1,63 @@
+:host {
+  display: block;
+}
+
+.dial {
+  position: relative;
+  width: 208px;
+  height: 208px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: var(--alg-pill-track-bg, #f1f5f9);
+  outline: none;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.hand {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: var(--alg-accent-color, #1e3a5c);
+  stroke: var(--alg-accent-color, #1e3a5c);
+  stroke-width: 1.5;
+}
+
+.mark {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: #374151;
+  cursor: pointer;
+}
+
+.mark.inner {
+  font-size: 11px;
+  color: #6b7280;
+}
+
+.mark[aria-pressed="true"] {
+  font-weight: 700;
+  color: #fff;
+}
+
+.mark:disabled {
+  cursor: default;
+  color: #c5cad3;
+}
+
+.mark:focus-visible {
+  outline: 2px solid var(--alg-accent-color, #1e3a5c);
+  outline-offset: 1px;
+}

@@ -1,0 +1,17 @@
+<div class="dial" tabindex="-1" [attr.data-unit]="unit()"
+     (pointerdown)="onPointerDown($event)" (pointermove)="onPointerMove($event)"
+     (pointerup)="onPointerUp()" (pointercancel)="onPointerUp()" (keydown)="onKeydown($event)">
+  @if (hand(); as tip) {
+    <svg class="hand" viewBox="0 0 208 208" aria-hidden="true">
+      <circle cx="104" cy="104" r="3" />
+      <line x1="104" y1="104" [attr.x2]="tip.x" [attr.y2]="tip.y" />
+      <circle [attr.cx]="tip.x" [attr.cy]="tip.y" r="15" />
+    </svg>
+  }
+  @for (mark of marks(); track mark.number) {
+    <button type="button" class="mark" [class.inner]="mark.inner" [style.left.px]="mark.x" [style.top.px]="mark.y"
+            [disabled]="mark.disabled" [attr.aria-pressed]="mark.number === selected()"
+            [attr.aria-label]="mark.text + (unit() === 'hour' ? ' horas' : ' minutos')"
+            (click)="onMarkClick($event, mark)">{{ mark.text }}</button>
+  }
+</div>

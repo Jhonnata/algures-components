@@ -1,142 +1,74 @@
+/* Mesmo visual do alg-pill-select. Cores trocáveis pelo projeto com as variáveis --alg-*. */
+:host {
+  display: block;
+}
+
 .alg-tabs-container {
   width: 100%;
 
   &.pill {
-    display: flex;
-    background-color: #f8f9fa;
-    border-radius: 50px;
-    padding: 4px;
-    border: 1px solid #e0e0e0;
-    box-shadow: 0 4px 5px rgba(0,0,0,0.08);
-    max-width: 100%;
+    padding: 3px;
+    border-radius: 10px;
+    background: var(--alg-pill-track-bg, #f1f5f9);
     overflow-x: auto;
-    overflow-y: hidden;
-
-    // Scrollbar fino e bonito
     scrollbar-width: thin;
-    scrollbar-color: rgba(0, 43, 128, 0.3) transparent;
-
-    &::-webkit-scrollbar {
-      height: 4px;
-    }
-
-    &::-webkit-scrollbar-track {
-      background: transparent;
-      border-radius: 2px;
-    }
-
-    &::-webkit-scrollbar-thumb {
-      background-color: rgba(0, 43, 128, 0.25);
-      border-radius: 2px;
-
-      &:hover {
-        background-color: rgba(0, 43, 128, 0.45);
-      }
-    }
-
-    .tabs-track {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      width: fit-content;
-      margin: 0 auto;
-    }
   }
+}
+
+/* Colunas de mesma largura, sem espaço entre elas: o destaque cai exatamente sobre a aba. */
+.tabs-track {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  width: max-content;
+  min-width: 100%;
 }
 
 .tab-active-indicator {
   position: absolute;
   top: 0;
-  left: 0;
   bottom: 0;
-  border-radius: 12px;
-  background-color: #002b80;
-  box-shadow: 0 4px 10px rgba(0, 43, 128, 0.3);
-  transition: transform 240ms ease;
-  z-index: 0;
+  left: 0;
+  border-radius: 8px;
+  background: var(--alg-pill-active-bg, #fff);
+  box-shadow: 0 1px 3px rgb(0 0 0 / .1), 0 1px 2px -1px rgb(0 0 0 / .1);
+  transition: transform 220ms ease;
 }
 
 .tab-item {
   position: relative;
-  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-width: 160px;
-  width: clamp(160px, 20vw, 250px);
-  max-width: 320px;
-  flex: 0 0 auto;
-  padding: 10px 24px;
-  cursor: pointer;
-  border-radius: 12px;
+  height: 34px;
+  padding: 0 16px;
   border: 0;
-  background-color: rgba(0, 0, 0, 0.05);
-  transition: all 0.2s ease;
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
   font-weight: 500;
-  color: #002b80;
-
-  i {
-    font-size: 1.2rem;
-  }
+  white-space: nowrap;
+  color: var(--alg-text-secondary-color, #5f6b7c);
+  cursor: pointer;
 
   &.active {
-    color: #fff;
+    font-weight: 600;
+    color: var(--alg-text-color, #262c37);
   }
 
   &:hover:not(.active) {
-    background-color: rgba(0, 0, 0, 0.05);
+    color: var(--alg-text-color, #262c37);
   }
-}
 
-.mt-30 {
-  margin-top: -30px !important;
+  &:focus-visible {
+    outline: 2px solid var(--alg-accent-color, #3d6fa8);
+    outline-offset: -2px;
+  }
 }
 
 .tab-panel {
-  margin-top: 12px;
-}
-
-@media (max-width: 768px) {
-  .mt-30 {
-    margin-top: 0 !important;
-  }
-
-  .alg-tabs-container.pill {
-    border-radius: 14px;
-  }
-
-  .alg-tabs-container.pill .tabs-track {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
-  }
-
-  .tab-item {
-    min-width: 0;
-    width: auto;
-    max-width: none;
-    flex: initial;
-    padding: 10px 12px;
-    font-size: 14px;
-    line-height: 1.2;
-    white-space: normal;
-    text-align: center;
-  }
-
-  .tab-item i {
-    font-size: 1rem;
-  }
-
-  .tab-active-indicator {
-    width: calc(50% - 3px) !important;
-  }
-}
-
-@media (max-width: 460px) {
-  .alg-tabs-container.pill {
-    border-radius: 12px;
-  }
+  margin-top: 14px;
 }

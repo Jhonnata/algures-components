@@ -1,0 +1,21 @@
+<div class="editor" [class.disabled]="isDisabled()" data-testid="rich-text">
+  <div class="toolbar" role="toolbar" aria-label="Formatação do texto">
+    @for (tool of tools; track tool.title) {
+      <button type="button" class="tool" [title]="tool.title" [attr.aria-label]="tool.title" [disabled]="isDisabled()"
+              (mousedown)="$event.preventDefault()" (click)="apply(tool)" [innerHTML]="tool.html"></button>
+    }
+  </div>
+
+  @if (linking()) {
+    <div class="link-bar" data-testid="rich-text-link">
+      <input #address type="url" class="link-input" aria-label="Endereço do link" placeholder="https://…"
+             (keydown.enter)="insertLink($event, address.value)" (keydown.escape)="closeLink($event)">
+      <button type="button" class="link-button primary" data-testid="rich-text-link-insert" (click)="insertLink($event, address.value)">Inserir</button>
+      <button type="button" class="link-button" (click)="closeLink()">Cancelar</button>
+    </div>
+  }
+
+  <div #area class="area" [attr.contenteditable]="!isDisabled()" role="textbox" aria-multiline="true" [attr.aria-label]="label()"
+       [attr.aria-disabled]="isDisabled() || null" [attr.data-placeholder]="placeholder()" (input)="changed()"
+       (blur)="changed(); onTouched()" data-testid="rich-text-area"></div>
+</div>

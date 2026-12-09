@@ -1,35 +1,31 @@
-<div class="container  mt-30 mb-4">
-  <div class="row">
-    <div class="col-12 d-flex justify-content-center">
-      <div class="alg-tabs-container" [class]="theme()">
-        <div class="tabs-track">
-          @if (tabItems().length > 0) {
-            <span
-              class="tab-active-indicator"
-              [style.width.%]="100 / tabItems().length"
-              [style.transform]="'translateX(' + (active() * 100) + '%)'">
-            </span>
-          }
-          @for (tab of tabItems(); track $index) {
-            <button
-              type="button"
-              class="tab-item"
-              [class.active]="active() === $index"
-              (click)="selectTab($index)">
-              @if (tab.icon()) {
-                <i [class]="tab.icon()"></i>
-              }
-              {{ tab.label() }}
-            </button>
-          }
-        </div>
-      </div>
-    </div>
+<div class="alg-tabs-container" [class]="theme()">
+  <div class="tabs-track" role="tablist">
+    @if (tabItems().length > 0) {
+      <span
+        class="tab-active-indicator"
+        [style.width.%]="100 / tabItems().length"
+        [style.transform]="'translateX(' + (active() * 100) + '%)'">
+      </span>
+    }
+    @for (tab of tabItems(); track $index) {
+      <button
+        type="button"
+        role="tab"
+        class="tab-item"
+        [class.active]="active() === $index"
+        [attr.aria-selected]="active() === $index"
+        (click)="selectTab($index)">
+        @if (tab.icon()) {
+          <i [class]="tab.icon()"></i>
+        }
+        {{ tab.label() }}
+      </button>
+    }
   </div>
-
-  @if (selectedTab(); as tab) {
-    <div class="tab-panel">
-      <ng-container [ngTemplateOutlet]="tab.content()"></ng-container>
-    </div>
-  }
 </div>
+
+@if (selectedTab(); as tab) {
+  <div class="tab-panel">
+    <ng-container [ngTemplateOutlet]="tab.content()"></ng-container>
+  </div>
+}
